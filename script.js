@@ -1,5 +1,9 @@
+let rounds = 5;
 let humanScore = 0;
 let computerScore = 0;
+
+// humanSelection = getHumanChoice();
+// computerSelection = getComputerChoice();
 
 function getComputerChoice() {
   let rock = 1;
@@ -10,11 +14,14 @@ function getComputerChoice() {
   // console.log(randomNumber);
 
   if (randomNumber === rock) {
-    return console.log("computer chose: rock");
+    console.log("computer chose: rock");
+    return "rock";
   } else if (randomNumber === paper) {
-    return console.log("computer chose: paper");
+    console.log("computer chose: paper");
+    return "paper";
   } else if (randomNumber === scissor) {
-    return console.log("computer chose: scissor");
+    console.log("computer chose: scissor");
+    return "scissor";
   } else {
     console.log("you numb nut! enter a number between 1 and 3!");
   }
@@ -35,13 +42,37 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-  let humanChoice = prompt("Enter your choice: ");
-  return console.log("you chose: " + humanChoice);
+  let humanChoice = prompt("Enter your choice: ").toLowerCase();
+  console.log("you chose: " + humanChoice);
+  return humanChoice;
 }
 
-function playRound(humanChoice, ComputerChoice) {
-    
+function playRound(humanChoice, computerChoice) {
+  if (humanChoice === computerChoice) {
+    console.log("Tie!");
+  } else if (humanChoice === "rock" && computerChoice === "scissor") {
+    console.log("You win! rock beats scissor");
+    humanScore += 1;
+  } else if (humanChoice === "paper" && computerChoice === "rock") {
+    console.log("You win! paper beats rock");
+    humanScore += 1;
+  } else if (humanChoice === "scissor" && computerChoice === "paper") {
+    console.log("You win! scissor beats paper!");
+    humanScore += 1;
+  } else {
+    console.log("You lose! " + computerChoice + " beats " + humanChoice);
+    computerScore += 1;
+  }
+
+  console.log("your score: " + humanScore);
+  console.log("computer score: " + computerScore);
 }
 
-getComputerChoice();
-getHumanChoice();
+function playGame(rounds) {
+  for (let index = 0; index < rounds; index++) {
+    // playRound(humanSelection, computerSelection);
+    playRound(getHumanChoice(), getComputerChoice());
+  }
+}
+
+playGame(rounds);
