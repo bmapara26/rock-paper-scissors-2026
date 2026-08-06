@@ -2,15 +2,25 @@ let rounds = 5;
 let humanScore = 0;
 let computerScore = 0;
 
-// humanSelection = getHumanChoice();
-// computerSelection = getComputerChoice();
+let body = document.querySelector("body");
+
+let rockBtn = document.createElement("button");
+rockBtn.textContent = "Rock";
+let paperBtn = document.createElement("Button");
+paperBtn.textContent = "Paper";
+let scissorBtn = document.createElement("button");
+scissorBtn.textContent = "Scissor";
+
+body.appendChild(rockBtn);
+body.appendChild(paperBtn);
+body.appendChild(scissorBtn);
 
 function getComputerChoice() {
   let rock = 1;
   let paper = 2;
   let scissor = 3;
 
-  let randomNumber = Math.floor(Math.random() * 3) + 1; // returns random number between 1-10
+  let randomNumber = Math.floor(Math.random() * 3) + 1; // returns random number between 1-3
   // console.log(randomNumber);
 
   if (randomNumber === rock) {
@@ -25,29 +35,23 @@ function getComputerChoice() {
   } else {
     console.log("you numb nut! enter a number between 1 and 3!");
   }
-
-  // switch (randomNumber) {
-  //     case 1:
-  //         return console.log("computer chose: rock");
-  //         break;
-  //     case 2:
-  //         return console.log("computer chose: paper");
-  //         break;
-  //     case 3:
-  //         return console.log("computer chose: scissor");
-  //     default:
-  //         console.log("you numb nut! enter a number between 1 and 3!")
-  //         break;
-  // }
 }
 
-function getHumanChoice() {
-  let humanChoice = prompt("Enter your choice: ").toLowerCase();
-  console.log("you chose: " + humanChoice);
-  return humanChoice;
-}
+rockBtn.addEventListener("click", (event) => {
+  console.log("You chose: rock");
+  playRound("rock", getComputerChoice());
+});
+paperBtn.addEventListener("click", (event) => {
+  console.log("You chose: paper");
+  playRound("paper", getComputerChoice());
+});
+scissorBtn.addEventListener("click", (event) => {
+  console.log("You chose: scissor");
+  playRound("scissor", getComputerChoice());
+});
 
 function playRound(humanChoice, computerChoice) {
+  
   if (humanChoice === computerChoice) {
     console.log("Tie!");
   } else if (humanChoice === "rock" && computerChoice === "scissor") {
@@ -70,9 +74,8 @@ function playRound(humanChoice, computerChoice) {
 
 function playGame(rounds) {
   for (let index = 0; index < rounds; index++) {
-    // playRound(humanSelection, computerSelection);
     playRound(getHumanChoice(), getComputerChoice());
   }
 }
 
-playGame(rounds);
+// playGame(rounds);
